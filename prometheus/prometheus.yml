@@ -11,13 +11,13 @@ scrape_configs:
   # Node Exporter
    - job_name: linux-vps
      static_configs:
-      - targets: ['172.18.0.2:9100']
+      - targets: ['node-exporter:9100']
   
   # cAdvisor
     # cAdvisor
    - job_name: cadvisor
      static_configs:
-      - targets: ['172.18.0.6:8080']
+      - targets: ['cadvisor:8080']
 
   # Nginx monitoring
    - job_name: nginx
