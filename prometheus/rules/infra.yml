@@ -1,0 +1,22 @@
+groups:
+  - name: infrastructure-alerts
+    rules:
+      - alert: MonitoringTargetDown
+        expr: up{job!~"murandi-local|prestige-hostel-local"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} is DOWN"
+          description: >-
+            Target {{ $labels.instance }} has been unreachable
+            for more than one minute.
+
+      - alert: MonitoringTargetRecovered
+        expr: absent(up{job="linux-vps"})
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Node Exporter target is missing"
+          description: "The linux-vps scrape target is no longer present."

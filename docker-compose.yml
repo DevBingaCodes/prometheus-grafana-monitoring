@@ -65,6 +65,7 @@ services:
       - /var/lib/docker:/var/lib/docker:ro
       - /dev/disk:/dev/disk:ro
       - /etc/machine-id:/etc/machine-id:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
     expose:
       - "8080"
 
@@ -80,6 +81,26 @@ services:
     expose:
       - "9113"
 
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    container_name: alertmanager
+    restart: unless-stopped
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    secrets:
+      - gmail_app_password
+    expose:
+      - "9093"
+
 volumes:
   prometheus_data:
   grafana_data:
+  alertmanager_data:
+
+secrets:
+  gmail_app_password:
+    file: ./alertmanager/secrets/gmail_app_password

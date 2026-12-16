@@ -1,1 +1,4 @@
 production.txt
+
+# Alertmanager secrets
+alertmanager/secrets/
