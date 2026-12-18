@@ -80,7 +80,7 @@ scrape_configs:
         replacement: localhost:5500  # Match what the dashboard expects    
 
 
-    # Fast Store API
+    # Monitoring Tool
    - job_name: 'monitoring-tool'
      metrics_path: /metrics
      static_configs:
