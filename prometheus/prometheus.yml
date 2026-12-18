@@ -77,7 +77,18 @@ scrape_configs:
      relabel_configs:
       - source_labels: [__address__]
         target_label: instance
-        replacement: localhost:5500  # Match what the dashboard expects          
+        replacement: localhost:5500  # Match what the dashboard expects    
+
+
+    # Fast Store API
+   - job_name: 'monitoring-tool'
+     metrics_path: /metrics
+     static_configs:
+      - targets: ['host.docker.internal:3500'] #PM2 instance
+     relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: localhost:3500  # Match what the dashboard expects    
 
 
   
